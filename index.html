@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conexão Teen Novelas</title>
+  <style>
+    * {
+      margin: 0;                                                                                            
+      padding: 0;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+      
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #1e3c72, #2a5298, #a155b9);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: background 0.5s, color 0.5s;
+    }
+    body.dark {
+      background: #121212;
+      color: #f1f1f1;
+    }
+    /* Cabeçalho normal, acompanha a página */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  font-size: 1.1rem;
+  background-color: rgba(30, 60, 114, 0.9);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  width: 100%;
+
+    }
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .logo-text span:first-child {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ffccff;
+    }
+    .logo-text span:last-child {
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: bold;
+      color: #ffe6ff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+      animation: aparecer 2s ease-in-out;
+    }
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 15px;
+    }
+    .social-icons img:hover {
+      transform: scale(1.2);
+    }
+    .theme-toggle {
+      background: url('6495c6bb-737b-4667-b3bb-2a3c22ed363a.png') no-repeat center center;
+      background-size: contain;
+      border: none;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      margin-left: 12px;
+    }
+    .theme-toggle.light-mode {
+      background-position: left center;
+    }
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 30px 0;
+    } 
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      transition: background 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    } 
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #2a5298;
+      min-width: 180px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1001;
+      top: 40px;
+      border-radius: 6px;
+      left: 0;
+    }
+    .dropdown-content a  {
+      color: white;
+      padding: 10px;
+      text-decoration: none;
+      display: block;
+      text-align: left;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+    .logo-container {
+      flex-grow:1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 60px;
+      animation: fadeIn 2.5s ease-in-out;
+    }
+    .logo-container img {
+      width: 200px;
+      height: auto;
+    }
+    .watch-button {
+      background-color: #ff4081;
+      color: white;
+      border:none ;
+      padding: 15px 40px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border-radius: 30px;
+      margin: 30px auto;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 8px 20px rgba(255,64,129, 0.4);
+      display: block;
+    }
+    .watch-button:hover {
+      background-color: #e91e63;
+      transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Removido @keyframes apearecer pois estava com erro de digitação e não é utilizado */
+    footer {
+      margin-top:auto;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-header">
+  <img src="img/conexxx-icon.png" alt="Conexão Teen Novelas" style="height:180px; background: transparent;">
+  <div class="logo-text" style="font-size:2.1rem; margin-left:18px;">
+    <span style="font-size:2.1rem; font-weight:bold; color:#ffccff;">Conexão Teen Novelas</span>
+    <span style="font-size:1.3rem; font-style:italic; font-weight:bold; color:#ffe6ff; text-shadow:1px 1px 2px rgba(0,0,0,0.4);">É aqui que eu quero estar</span>
+  </div>
+</div>
+    
+      </div>
+      <div class="social-icons">
+        <a href="#"><img src="img/facebook-icon.png" alt="Facebook" width="40" style="background: transparent; border-radius: 0;"></a>
+        <a href="https://t.me/conexao123teennovelas" target="_blank"><img src="img/telegram-icon.png" alt="Telegram" width="40"></a>
+        <a href="https://www.instagram.com/conexaoteennovelas" target="_blank"><img src="img/instagram-icon.png" alt="Instagram" width="40"></a>
+        <a href="https://www.youtube.com/channel/UCdm13Ql_YOmHH8EE6GEqxHg" target="_blank"><img src="img/youtube-icon.png" alt="YouTube" width="40"></a>
+      </div>
+      <button class="theme-toggle light-mode" aria-label="Alternar tema"></button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#">Início</a>
+    <div class="dropdown">
+      <a href="#">Resumo de Novelas</a>
+      <div class="dropdown-content">
+       <a href="#">As Filhas da senhora Garcia</a>
+        <a href="#">Dona de Mim</a>
+        <a href="#">Vale Tudo</a>
+      </div>
+    </div>
+    <a href="#">Notícias</a>
+    <div class="dropdown">
+      <a href="#">Venda de Produtos</a>
+      <div class="dropdown-content">
+        <a href="#">Itens para Casa</a>
+        <a href="#">Produtos Eletrônicos</a>
+        <a href="#">Acessórios</a>
+        <a href="#">Moda Masculina</a>
+        <a href="#">Moda Feminina</a>
+      </div>
+    </div>
+    <a href="#">Contato</a>
+    <a href="#" id="sobre-link">Sobre</a>
+  <!-- Adicione este modal logo antes do </body> -->
+  <div id="sobre-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(30,60,114,0.95); color:#fff; z-index:2000; overflow:auto; padding:40px 0;">
+    <div style="max-width:600px; margin:60px auto; background:rgba(42,82,152,0.8); border-radius:18px; box-shadow:0 8px 32px rgba(0,0,0,0.3); padding:32px; position:relative;">
+    <button id="close-sobre" style="position:absolute; top:18px; right:18px; background:#ff4081; color:#fff; border:none; border-radius:50%; width:36px; height:36px; font-size:1.5rem; cursor:pointer;">&times;</button>
+    <h2 style="margin-bottom:18px; color:#ffccff;">Sobre o Conexão Teen Novelas</h2>
+    <p style="font-size:1.1rem; line-height:1.7;">
+      O Conexão Teen Novelas nasceu em 2022, idealizado e fundado por Davi Diniz, um apaixonado pelo universo das novelas e por tudo aquilo que envolve o mundo do entretenimento. A ideia surgiu de forma simples: criar um espaço onde fãs pudessem encontrar resumos, notícias, curiosidades e análises de novelas de maneira acessível e envolvente.<br><br>
+      Desde o começo, o propósito do projeto foi aproximar o público das histórias que emocionam o Brasil, valorizando não apenas os grandes sucessos da televisão, mas também trazendo visibilidade para produções menos conhecidas. O Conexão Teen Novelas nasceu para ser mais do que um site: um ponto de encontro para todos que compartilham essa mesma paixão.<br><br>
+      O crescimento foi natural. Movido pela dedicação e pelo olhar atento de seu fundador, o projeto passou a atrair cada vez mais leitores e seguidores, tornando-se referência para quem deseja acompanhar de perto cada detalhe do mundo das novelas.<br><br>
+      Ao longo dessa trajetória, o Conexão Teen Novelas conquistou uma comunidade fiel, que não apenas consome o conteúdo, mas também participa ativamente com opiniões, comentários e sugestões. Essa troca constante com o público é o que mantém viva a essência do projeto.<br><br>
+      Hoje, o site continua crescendo e se renovando, sempre com a missão de levar informação, entretenimento e emoção para quem ama novelas. Nosso compromisso é contar histórias, valorizar memórias e criar conexões.<br><br>
+      <strong>O lema que nos guia desde o início permanece firme:</strong><br>
+      <em>“É aqui que eu quero estar.”</em>
+    </p>
+    </div>
+  </div>
+  <script>
+    // Modal Sobre
+    const sobreLink = document.getElementById('sobre-link');
+    const sobreModal = document.getElementById('sobre-modal');
+    const closeSobre = document.getElementById('close-sobre');
+    sobreLink.onclick = function(e) {
+    e.preventDefault();
+    sobreModal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    };
+    closeSobre.onclick = function() {
+    sobreModal.style.display = 'none';
+    document.body.style.overflow = '';
+    };
+    window.onclick = function(e) {
+    if (e.target === sobreModal) {
+      sobreModal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    };
+  </script>
+  </nav>
+  <button class="watch-button">ASSISTIR AGORA</button>
+  <style>
+    .carousel-container {
+      max-width: 900px;
+    }
+    .carousel img {
+      width: 800px;
+      height: 400px;
+    }
+  </style>
+  <div class="carousel-container">
+    <div class="carousel">
+      <img src="img/novela1.jpg" alt="Ver Agora">
+      <img src="img/novela2.jpg" alt="Ver Agora">
+      <img src="img/novela3.jpg" alt="Ver Agora ">
+    </div>
+    <button class="carousel-btn prev">&#10094;</button>
+    <button class="carousel-btn next">&#10095;</button>
+  </div>
+
+  <style>
+    .carousel-container {
+      position: relative;
+      max-width: 400px;
+      margin: 40px auto 0 auto;                                        
+      overflow: hidden;
+      border-radius: 16px;       
+      max-width: 900px;
+      min-height: 400px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      background: rgba(42,82,152,0.2);
+    }
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .carousel img {
+      width: 400px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(30,60,114,0.7);
+      color: #fff;
+      border: none;
+      font-size: 2rem;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 2;
+      transition: background 0.3s;
+    }
+    .carousel-btn:hover {
+      background: #ff4081;
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+  </style>
+  <script>
+    // Carrossel simples
+    const carousel = document.querySelector('.carousel');
+    const images = document.querySelectorAll('.carousel img');
+    const prevBtn = document.querySelector('.carousel-btn.prev');
+    const nextBtn = document.querySelector('.carousel-btn.next');
+    let index = 0;
+
+    function showSlide(i) {
+      if (i < 0) index = images.length - 1;
+      else if (i >= images.length) index = 0;
+      else index = i;
+      carousel.style.transform = `translateX(${-index * 400}px)`;
+    }
+
+    prevBtn.onclick = () => showSlide(index - 1);
+    nextBtn.onclick = () => showSlide(index + 1);
+
+    showSlide(index);
+  </script>
+
+  <footer>
+    &copy; 2025 Conexão Teen Novelas. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // Botão de alternância de tema (claro/escuro)
+    const themeToggleBtn = document.querySelector('.theme-toggle');
+      // Alterna o ícone do botão de tema
+      function updateThemeIcon() {
+        if (document.body.classList.contains('dark')) {
+          themeToggleBtn.style.backgroundImage = "url('img/dark-theme-icon.png')";
+        } else {
+          themeToggleBtn.style.backgroundImage = "url('6495c6bb-737b-4667-b3bb-2a3c22ed363a.png')";
+        }
+      }
+      themeToggleBtn.addEventListener('click', function() {       
+        document.body.classList.toggle('dark');
+        themeToggleBtn.classList.toggle('light-mode'); 
+        updateThemeIcon();
+      });
+      updateThemeIcon();
+    </script>
+</body>
+<!-- Adicione a aba Tema Escuro ao cabeçalho -->
+<style>
+  .tema-escuro-tab {
+    background: #222;
+    color: #ffccff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-left: 18px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .tema-escuro-tab:hover {
+    background: #ff4081;
+    color: #fff;
+  }
+</style>
+<script>
+  // Adiciona a aba Tema Escuro ao cabeçalho
+  const header = document.querySelector('header');
+  const temaTab = document.createElement('button');
+  temaTab.className = 'tema-escuro-tab';
+  temaTab.textContent = '💡 Tema Escuro';
+  temaTab.onclick = function() {
+    document.body.classList.toggle('dark');
+    // Atualiza ícone do botão de tema, se existir
+    if (typeof updateThemeIcon === 'function') updateThemeIcon();
+  };
+  header.appendChild(temaTab);
+</script>
+
+
+<style>
+  .translation-tab {
+    background: #2a5298;
+    color: #ffccff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-left: 18px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    position: relative;
+  }
+  .translation-tab:hover {
+    background: #ff4081;
+    color: #fff;
+  }
+  .translation-dropdown {
+    display: none;
+    position: absolute;
+    top: 48px;
+    left: 0;
+    background: #2a5298;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    min-width: 160px;
+    z-index: 1002;
+  }
+  .translation-dropdown button {
+    background: none;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 0.2s;
+  }
+  .translation-dropdown button:hover {
+    background: #ff4081;
+    color: #fff;
+  }
+</style>
+<script>
+  // Tradução do site
+  const translationTab = document.createElement('button');
+  translationTab.className = 'translation-tab';
+  translationTab.textContent = 'Idioma';
+
+  const translationDropdown = document.createElement('div');
+  translationDropdown.className = 'translation-dropdown';
+
+  const btnPt = document.createElement('button');
+  btnPt.textContent = 'Português';
+  btnPt.onclick = function() {
+    setLanguage('pt');
+    translationDropdown.style.display = 'none';
+  };
+
+  const btnEs = document.createElement('button');
+  btnEs.textContent = 'Español';
+  btnEs.onclick = function() {
+    setLanguage('es');
+    translationDropdown.style.display = 'none';
+  };
+
+  translationDropdown.appendChild(btnPt);
+  translationDropdown.appendChild(btnEs);
+  translationTab.appendChild(translationDropdown);
+
+  translationTab.onclick = function(e) {
+    e.stopPropagation();
+    translationDropdown.style.display = translationDropdown.style.display === 'block' ? 'none' : 'block';
+  };
+
+  document.addEventListener('click', function() {
+    translationDropdown.style.display = 'none';
+  });
+
+  // Função simples para trocar textos principais (exemplo)
+  function setLanguage(lang) {
+    if (lang === 'pt') {
+      document.title = 'Conexão Teen Novelas';
+      document.querySelector('.logo-text span:first-child').textContent = 'Conexão Teen Novelas';
+      document.querySelector('.logo-text span:last-child').textContent = 'É aqui que eu quero estar';
+      // Traduz abas do cabeçalho
+      document.querySelectorAll('nav a')[0].textContent = 'Início';
+      document.querySelectorAll('nav .dropdown > a')[0].textContent = 'Resumo de Novelas';
+      document.querySelectorAll('nav .dropdown-content')[0].children[0].textContent = 'As Filhas da senhora Garcia';
+      document.querySelectorAll('nav .dropdown-content')[0].children[1].textContent = 'Dona de Mim';
+      document.querySelectorAll('nav .dropdown-content')[0].children[2].textContent = 'Vale Tudo';
+      document.querySelectorAll('nav a')[2].textContent = 'Notícias';
+      document.querySelectorAll('nav .dropdown > a')[1].textContent = 'Venda de Produtos';
+      document.querySelectorAll('nav .dropdown-content')[1].children[0].textContent = 'Itens para Casa';
+      document.querySelectorAll('nav .dropdown-content')[1].children[1].textContent = 'Produtos Eletrônicos';
+      document.querySelectorAll('nav .dropdown-content')[1].children[2].textContent = 'Acessórios';
+      document.querySelectorAll('nav .dropdown-content')[1].children[3].textContent = 'Moda Masculina';
+      document.querySelectorAll('nav .dropdown-content')[1].children[4].textContent = 'Moda Feminina';
+      document.querySelectorAll('nav a')[4].textContent = 'Contato';
+      document.querySelectorAll('nav a')[5].textContent = 'Sobre';
+      // Traduz modal Sobre
+      document.querySelector('#sobre-modal h2').textContent = 'Sobre o Conexão Teen Novelas';
+      document.querySelector('#sobre-modal p').innerHTML = `
+      O Conexão Teen Novelas nasceu em 2022, idealizado e fundado por Davi Diniz, um apaixonado pelo universo das novelas e por tudo aquilo que envolve o mundo do entretenimento. A ideia surgiu de forma simples: criar um espaço onde fãs pudessem encontrar resumos, notícias, curiosidades e análises de novelas de maneira acessível e envolvente.<br><br>
+      Desde o começo, o propósito do projeto foi aproximar o público das histórias que emocionam o Brasil, valorizando não apenas os grandes sucessos da televisão, mas também trazendo visibilidade para produções menos conhecidas. O Conexão Teen Novelas nasceu para ser mais do que um site: um ponto de encontro para todos que compartilham essa mesma paixão.<br><br>
+      O crescimento foi natural. Movido pela dedicação e pelo olhar atento de seu fundador, o projeto passou a atrair cada vez mais leitores e seguidores, tornando-se referência para quem deseja acompanhar de perto cada detalhe do mundo das novelas.<br><br>
+      Ao longo dessa trajetória, o Conexão Teen Novelas conquistou uma comunidade fiel, que não apenas consome o conteúdo, mas também participa ativamente com opiniões, comentários e sugestões. Essa troca constante com o público é o que mantém viva a essência do projeto.<br><br>
+      Hoje, o site continua crescendo e se renovando, sempre com a missão de levar informação, entretenimento e emoção para quem ama novelas. Nosso compromisso é contar histórias, valorizar memórias e criar conexões.<br><br>
+      <strong>O lema que nos guia desde o início permanece firme:</strong><br>
+      <em>“É aqui que eu quero estar.”</em>
+      `;
+      document.querySelector('.watch-button').textContent = 'ASSISTIR AGORA';
+      // Traduza também o ícone de tema escuro
+      document.querySelector('.theme-toggle').style.backgroundImage = "url('6495c6bb-737b-4667-b3bb-2a3c22ed363a.png')";
+      document.querySelector('.tema-escuro-tab').textContent = 'Tema Escuro';
+    }
+    else if (lang === 'es') {
+      document.title = 'Conexión Teen Novelas';
+      document.querySelector('.logo-text span:first-child').textContent = 'Conexión Teen Novelas';
+      document.querySelector('.logo-text span:last-child').textContent = 'Es aquí donde quiero estar';
+      document.querySelector('.watch-button').textContent = 'VER AHORA';
+      // Traduz modal Sobre para espanhol
+      document.querySelector('#sobre-modal h2').textContent = 'Sobre Conexión Teen Novelas';
+      document.querySelector('#sobre-modal p').innerHTML = `
+        Conexión Teen Novelas nació en 2022, idealizado y fundado por Davi Diniz, un apasionado por el universo de las novelas y todo lo que implica el mundo del entretenimiento. La idea surgió de forma sencilla: crear un espacio donde los fans pudieran encontrar resúmenes, noticias, curiosidades y análisis de novelas de manera accesible y atractiva.<br><br>
+        Desde el principio, el propósito del proyecto fue acercar al público a las historias que emocionan a Brasil, valorando no solo los grandes éxitos de la televisión, sino también dando visibilidad a producciones menos conocidas. Conexión Teen Novelas nació para ser más que un sitio web: un punto de encuentro para todos los que comparten esta misma pasión.<br><br>
+        El crecimiento fue natural. Impulsado por la dedicación y la mirada atenta de su fundador, el proyecto comenzó a atraer cada vez más lectores y seguidores, convirtiéndose en referencia para quienes desean seguir de cerca cada detalle del mundo de las novelas.<br><br>
+        A lo largo de esta trayectoria, Conexión Teen Novelas ha conquistado una comunidad fiel, que no solo consume el contenido, sino que también participa activamente con opiniones, comentarios y sugerencias. Este intercambio constante con el público es lo que mantiene viva la esencia del proyecto.<br><br>
+        Hoy, el sitio sigue creciendo y renovándose, siempre con la misión de llevar información, entretenimiento y emoción a quienes aman las novelas. Nuestro compromiso es contar historias, valorar recuerdos y crear conexiones.<br><br>
+        <strong>El lema que nos guía desde el principio permanece firme:</strong><br>
+        <em>“Es aquí donde quiero estar.”</em>
+      `;
+      // Adicione outras traduções conforme necessário
+    }
+  }
+
+  // Adiciona a aba ao cabeçalho
+  document.querySelector('header').appendChild(translationTab);
+</script>
+
+<style>
+  .anunciar-tab {
+    background: #ff3399;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-left: 18px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .anunciar-tab:hover {
+    background: #2a5298;
+    color: #ffccff;
+  }
+  #anunciar-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(30,60,114,0.97);
+    color: #fff;
+    z-index: 3000;
+    overflow: auto;
+    padding: 40px 0;
+  }
+  #anunciar-modal .modal-content {
+    max-width: 900px;
+    margin: 60px auto;
+    background: rgba(42,82,152,0.85);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    padding: 32px;
+    position: relative;
+  }
+  #close-anunciar {
+    position: absolute;
+    top: 18px; right: 18px;
+    background: #ff3399;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+</style>
+<script>
+  // Aba Anunciar no cabeçalho
+  const anunciarTab = document.createElement('button');
+  anunciarTab.className = 'anunciar-tab';
+  anunciarTab.textContent = 'Anunciar';
+  anunciarTab.onclick = function() {
+    document.getElementById('anunciar-modal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  };
+  document.querySelector('header').appendChild(anunciarTab);
+</script>
+<div id="anunciar-modal">
+  <div class="modal-content">
+    <button id="close-anunciar">&times;</button>
+    <section id="anunciar" style="padding:0; max-width:1100px; margin:auto; line-height:1.8;">
+      <h2 style="text-align:center; margin-bottom:20px;">Anuncie Conosco</h2>
+      <p style="text-align:center; max-width:800px; margin:auto; margin-bottom:25px;">
+        O <strong>Conexão Teen Novelas</strong> é um portal criado em 2022 por <strong>Davi Diniz</strong>, com o objetivo de aproximar fãs das novelas que emocionam o Brasil.<br>
+        Aqui, você pode divulgar sua <strong>marca, produto ou serviço</strong> diretamente para um público fiel, engajado e apaixonado por entretenimento.<br>
+        Seja visto por milhares de leitores todos os dias!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; margin-top:30px;">
+        <div style="flex:1; min-width:350px; margin-right:20px;">
+          <h3>📢 O que oferecemos:</h3>
+          <ul>
+            <li>Banners em destaque</li>
+            <li>Posts patrocinados</li>
+            <li>Publieditoriais</li>
+            <li>Divulgação em redes sociais</li>
+          </ul>
+          <h3 style="margin-top:20px;">📬 Entre em contato</h3>
+          <p>
+            <strong>Email:</strong> conexaoteennovelas@gmail.com <br>
+            <strong>WhatsApp:</strong> +55 11 92003 8083 <br>
+          </p>
+        </div>
+        <div style="flex:1; min-width:350px;">
+          <h3>Formulário de Anúncio</h3>
+          <form action="enviar-anuncio.php" method="post" style="display:flex; flex-direction:column; gap:15px;">
+            <input type="text" name="nome" placeholder="Nome" required style="padding:10px;">
+            <input type="email" name="email" placeholder="E-mail" required style="padding:10px;">
+            <input type="text" name="empresa" placeholder="Empresa/Marca" style="padding:10px;">
+            <textarea name="mensagem" placeholder="Descreva seu anúncio ou solicite o mídia kit" rows="5" style="padding:10px;"></textarea>
+            <button type="submit" style="background:#ff3399; color:#fff; border:none; padding:12px; cursor:pointer;">
+              Enviar Proposta
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+  // Fechar modal Anunciar
+  document.getElementById('close-anunciar').onclick = function() {
+    document.getElementById('anunciar-modal').style.display = 'none';
+    document.body.style.overflow = '';
+  };
+  window.addEventListener('click', function(e) {
+    const modal = document.getElementById('anunciar-modal');
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  });
+</script>
